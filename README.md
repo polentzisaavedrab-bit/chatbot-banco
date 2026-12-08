@@ -171,13 +171,4 @@ Cobertura: backend 96 % de líneas, frontend 84 %. Incluye una prueba de punta a
 que recorre la venta completa solo por la API. El detalle de casos por requisito, las pruebas manuales y los
 errores encontrados están en [docs/PRUEBAS.md](docs/PRUEBAS.md).
 
-## Estado
 
-- [x] Fase 0 – Estructura del proyecto
-- [x] Fase 1 – Productos y preguntas frecuentes
-- [x] Fase 2 – PLN y flujo de conversación
-- [x] Fase 3 – Autenticación (JWT + BCrypt)
-- [x] Fase 4 – Datos personales cifrados
-- [x] Fase 5 – Contrato PDF y firma digital
-- [x] Fase 6 – Pruebas
-- [x] Fase 7 – Despliegue
