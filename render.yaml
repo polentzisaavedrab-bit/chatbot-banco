@@ -1,0 +1,48 @@
+# Blueprint de Render (https://render.com): crea la aplicación web y la base PostgreSQL.
+# Pasos en docs/DESPLIEGUE.md. Las claves marcadas con "sync: false" se piden al crear el Blueprint.
+services:
+  - type: web
+    name: chatbot-banco-tain
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: DB_HOST
+        fromDatabase:
+          name: chatbot-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: chatbot-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: chatbot-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: chatbot-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: chatbot-db
+          property: password
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CIFRADO_CLAVE
+        sync: false
+      - key: FIRMA_CLAVE_PRIVADA
+        sync: false
+      - key: FIRMA_CLAVE_PUBLICA
+        sync: false
+      # Usuario de demostración para la presentación (desactivar después)
+      - key: DEMO_HABILITADO
+        value: "true"
+
+databases:
+  - name: chatbot-db
+    plan: free
+    databaseName: chatbot
+    user: chatbot

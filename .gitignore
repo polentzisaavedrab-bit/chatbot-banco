@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+
+# Configuración local de Claude Code
+.claude/
+
+# Secretos de producción
+.env
